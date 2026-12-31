@@ -1,0 +1,17 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Phocoto
+Source: https://github.com/CookiePiano/phocoto
+
+Files: *
+Copyright: 2026 Phocoto contributors
+License: MIT or Apache-2.0
+
+License: MIT
+ The full text is in /usr/share/doc/phocoto/LICENSE-MIT.
+
+License: Apache-2.0
+ The full text is in /usr/share/doc/phocoto/LICENSE-APACHE.
+
+Comment:
+ The licenses of the model, font, icons and libraries that are part of the
+ programs are in /usr/share/doc/phocoto/THIRD-PARTY-NOTICES.txt.

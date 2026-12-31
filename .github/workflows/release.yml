@@ -1,0 +1,101 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  # Builds the packages without creating a release.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    # The packages need at least the glibc of the system they are built on.
+    container: ubuntu:22.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    env:
+      CARGO_HOME: /opt/cargo
+      CARGO_INCREMENTAL: 0
+      CARGO_PROFILE_DEV_DEBUG: 0
+      CARGO_TERM_COLOR: always
+      DEBIAN_FRONTEND: noninteractive
+      RUSTUP_HOME: /opt/rustup
+      RUST_VERSION: "1.101.0"
+    steps:
+      - name: Install build tools
+        run: |
+          apt-get update
+          apt-get install --yes --no-install-recommends \
+            build-essential ca-certificates curl git mesa-vulkan-drivers pkg-config
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Compare the tag with the version
+        if: github.ref_type == 'tag'
+        run: |
+          grep --quiet --line-regexp --fixed-strings \
+            "version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml || {
+            echo "::error::Tag $GITHUB_REF_NAME does not match the version in Cargo.toml"
+            exit 1
+          }
+
+      - name: Install Rust
+        run: |
+          curl --proto '=https' --tlsv1.2 --fail --silent --show-error https://sh.rustup.rs |
+            sh -s -- -y --no-modify-path --profile minimal --default-toolchain "$RUST_VERSION"
+          echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
+
+      - uses: taiki-e/install-action@2e53f2042a857e0917426871cbe3f2a9280eba17 # v2.91.14
+        with:
+          tool: cargo-nextest@0.9.154
+
+      - run: cargo nextest run --workspace --locked --no-fail-fast
+      - run: cargo xtask package
+
+      - name: Check that the package can be installed
+        run: apt-get install --yes --no-install-recommends ./dist/phocoto_*_amd64.deb
+
+      - name: Write checksums
+        working-directory: dist
+        run: sha256sum phocoto* | tee SHA256SUMS
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages
+          path: |
+            dist/phocoto*
+            dist/SHA256SUMS
+          if-no-files-found: error
+          compression-level: 0
+
+  draft:
+    needs: package
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+          path: dist
+
+      - name: Create a draft for a person to publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --draft \
+            --prerelease \
+            --verify-tag \
+            --generate-notes \
+            --title "Phocoto ${GITHUB_REF_NAME#v}"

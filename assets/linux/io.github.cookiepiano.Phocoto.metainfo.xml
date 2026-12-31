@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.cookiepiano.Phocoto</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT OR Apache-2.0</project_license>
+  <name>Phocoto</name>
+  <summary>View and edit your photos</summary>
+  <summary xml:lang="ko">사진을 보고 간단히 편집합니다</summary>
+  <developer id="io.github.cookiepiano">
+    <name>Phocoto contributors</name>
+  </developer>
+  <description>
+    <p>Phocoto opens the folders you already have and shows your photos and Live Photos right away. It crops, turns, adjusts and resizes them, and removes their background on your own computer.</p>
+    <p xml:lang="ko">Phocoto는 이미 있는 폴더를 그대로 열어 사진과 라이브 포토를 바로 보여 줍니다. 사진을 자르고, 돌리고, 색감과 크기를 바꾸고, 인터넷 연결 없이 배경을 지울 수 있습니다.</p>
+  </description>
+  <url type="homepage">https://github.com/CookiePiano/phocoto</url>
+  <url type="bugtracker">https://github.com/CookiePiano/phocoto/issues</url>
+  <url type="vcs-browser">https://github.com/CookiePiano/phocoto</url>
+  <launchable type="desktop-id">io.github.cookiepiano.Phocoto.desktop</launchable>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-30"/>
+  </releases>
+</component>

@@ -1,0 +1,23 @@
+[package]
+name = "phocoto-matte"
+description = "Pure Rust port of BiRefNet lite used by Phocoto to remove photo backgrounds"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+# `autotune` stays off: it benchmarks kernels for over 20 s in every fresh process,
+# while the default kernels only cost about 0.1 s per photo.
+burn = { version = "=0.22.1", default-features = false, features = ["std", "flex", "simd", "rayon", "vulkan", "fusion", "store", "safetensors", "extension"] }
+# Building blocks of the CPU backend of Burn, for `model/host`.
+gemm = { version = "0.19", default-features = false, features = ["std"] }
+macerator = "0.5"
+phocoto-core = { path = "../phocoto-core", default-features = false }
+rayon = "1.12"
+thiserror.workspace = true
+
+[lints]
+workspace = true

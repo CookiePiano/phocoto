@@ -1,0 +1,22 @@
+[package]
+name = "xtask"
+description = "Developer tasks for Phocoto: model preparation and packaging"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+half = "2.7"
+safetensors = "0.8"
+serde_json = "1"
+sha2 = "0.10"
+ureq = "3"
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

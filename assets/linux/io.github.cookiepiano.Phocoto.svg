@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="night" gradientUnits="userSpaceOnUse" x1="8" y1="8" x2="120" y2="120">
+      <stop offset="0" stop-color="#2a4088"/>
+      <stop offset=".6" stop-color="#152355"/>
+      <stop offset="1" stop-color="#0b1334"/>
+    </linearGradient>
+    <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="64" y1="8" x2="64" y2="84">
+      <stop offset="0" stop-color="#9db4ff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#9db4ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sun" gradientUnits="userSpaceOnUse" x1="26" y1="26" x2="43" y2="43">
+      <stop offset="0" stop-color="#ffdb7a"/>
+      <stop offset="1" stop-color="#ffa733"/>
+    </linearGradient>
+    <linearGradient id="back" gradientUnits="userSpaceOnUse" x1="58" y1="32" x2="24" y2="120">
+      <stop offset="0" stop-color="#3f86ff"/>
+      <stop offset="1" stop-color="#153fca"/>
+    </linearGradient>
+    <linearGradient id="side" gradientUnits="userSpaceOnUse" x1="64" y1="40" x2="40" y2="120">
+      <stop offset="0" stop-color="#a9caff"/>
+      <stop offset="1" stop-color="#5b96fa"/>
+    </linearGradient>
+    <linearGradient id="chest" gradientUnits="userSpaceOnUse" x1="84" y1="62" x2="72" y2="120">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#bdd4ff"/>
+    </linearGradient>
+    <clipPath id="tile">
+      <rect x="8" y="8" width="112" height="112" rx="24"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <path d="M8 8h112v112H8z" fill="url(#night)"/>
+    <path d="M26 26h17v17H26z" fill="url(#sun)"/>
+    <g stroke-width=".5">
+      <path d="M2 126 58 34 66 50 42 126z" fill="url(#back)" stroke="url(#back)"/>
+      <path d="M58 34 75 60 46 126H22z" fill="url(#side)" stroke="url(#side)"/>
+      <path d="M75 60 92 62.500 103 126H46z" fill="url(#chest)" stroke="url(#chest)"/>
+      <path d="M58 34 76 27 100 44 101 53 75 60z" fill="#fff" stroke="#fff"/>
+      <path d="M75 60 101 52 92 62.500z" fill="#c3d7ff" stroke="#c3d7ff"/>
+    </g>
+    <path d="M99 43.100 107.500 49.200 100.400 54.500z" fill="#050815"/>
+    <path d="M78.500 39.500 87.500 44.500 79 47.500z" fill="#0b1230"/>
+  </g>
+  <rect x="8.500" y="8.500" width="111" height="111" rx="23.500" fill="none" stroke="url(#edge)"/>
+</svg>

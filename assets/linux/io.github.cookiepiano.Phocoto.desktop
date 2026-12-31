@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=Phocoto
+GenericName=Photo Viewer
+GenericName[ko]=사진 보기
+Comment=View and edit your photos
+Comment[ko]=사진을 보고 간단히 편집합니다
+Exec=phocoto %f
+TryExec=phocoto
+Icon=io.github.cookiepiano.Phocoto
+Terminal=false
+StartupNotify=true
+StartupWMClass=io.github.cookiepiano.Phocoto
+Categories=Graphics;Photography;Viewer;
+Keywords=photo;picture;image;viewer;gallery;edit;crop;background;
+Keywords[ko]=사진;그림;이미지;보기;뷰어;편집;자르기;배경;
+MimeType=image/jpeg;image/png;image/apng;image/gif;image/webp;image/tiff;image/bmp;image/vnd.microsoft.icon;image/x-tga;image/qoi;image/x-portable-anymap;image/x-portable-bitmap;image/x-portable-graymap;image/x-portable-pixmap;image/x-dds;image/x-exr;image/heif;image/heic;image/avif;image/jxl;image/svg+xml;image/svg+xml-compressed;image/vnd.adobe.photoshop;image/x-canon-cr2;image/x-canon-cr3;image/x-nikon-nef;image/x-nikon-nrw;image/x-sony-arw;image/x-adobe-dng;image/x-fuji-raf;image/x-olympus-orf;image/x-panasonic-rw2;image/x-pentax-pef;image/x-sigma-x3f;image/x-minolta-mrw;image/x-kodak-kdc;image/x-samsung-srw;image/x-hasselblad-3fr;image/x-epson-erf;image/x-phaseone-iiq;image/vnd.radiance;
